@@ -1,0 +1,197 @@
+<Window
+    x:Class="Hub.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Hub.App"
+    Title="AI Control Hub">
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- MinHeight 48: as tall as the caption buttons (TitleBarHeightOption.Tall), so their hover box stays in the bar -->
+        <TitleBar x:Name="AppTitleBar" Title="AI Control Hub" MinHeight="48" Loaded="AppTitleBar_Loaded" IsBackButtonVisible="False" IsPaneToggleButtonVisible="False">
+            <TitleBar.IconSource>
+                <FontIconSource Glyph="&#xE977;" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+    <Grid Grid.Row="1" Padding="12,0,12,12" RowSpacing="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+        <SelectorBar x:Name="Tabs" SelectionChanged="Tabs_SelectionChanged">
+            <SelectorBarItem x:Name="MachinesTab" Text="Machines" IsSelected="True" />
+            <SelectorBarItem x:Name="RanksTab" Text="Apps" />
+            <SelectorBarItem x:Name="ApiTab" Text="API" />
+            <SelectorBarItem x:Name="LogTab" Text="Log" />
+            <SelectorBarItem x:Name="SettingsTab" Text="Settings">
+                <SelectorBarItem.Icon>
+                    <FontIcon Glyph="&#xE713;" />
+                </SelectorBarItem.Icon>
+            </SelectorBarItem>
+        </SelectorBar>
+            <!-- the X and minimize only hide the window in the tray; this ends the hub -->
+            <Button x:Name="QuitButton" Grid.Column="1" Content="Quit hub" VerticalAlignment="Center" Click="Quit_Click"
+                    ToolTipService.ToolTip="Stop the hub. The X and minimize only hide this window in the tray." />
+        </Grid>
+
+        <ScrollViewer x:Name="MachinesPage" Grid.Row="1">
+            <StackPanel x:Name="MachinesContent" Spacing="8">
+                <ToggleSwitch x:Name="GameModeSwitch" Header="PC Game mode" Toggled="GameMode_Toggled"
+                              OffContent="Off - AI apps may use this PC"
+                              OnContent="On - this PC's graphics card is kept for games (other systems go on)" />
+                <StackPanel x:Name="Cards" Spacing="8" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="RanksPage" Grid.Row="1" Visibility="Collapsed">
+            <StackPanel Spacing="8">
+                <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="Apps register themselves with the hub. Higher apps take a machine over from lower ones. Drag to reorder." />
+                <ListView x:Name="RankList" SelectionMode="None" CanDragItems="True" CanReorderItems="True" AllowDrop="True"
+                          DragItemsStarting="RankList_DragItemsStarting" DragItemsCompleted="RankList_DragItemsCompleted">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:RankRow">
+                            <Grid ColumnSpacing="10" Padding="0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind Position}" VerticalAlignment="Center"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind Name}" />
+                                    <TextBlock Text="{x:Bind Info}" TextWrapping="Wrap" Style="{ThemeResource CaptionTextBlockStyle}"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                                <Button Grid.Column="2" Content="&#x2715;" Padding="8,2" Tag="{x:Bind Name}"
+                                        IsEnabled="{x:Bind CanRemove}" ToolTipService.ToolTip="{x:Bind RemoveTip}"
+                                        Click="RemoveRank_Click" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <TextBlock Text="Ignored programs" Style="{ThemeResource BodyStrongTextBlockStyle}" Margin="0,12,0,0" />
+                <StackPanel x:Name="IgnoredList" Spacing="4" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed">
+            <StackPanel Spacing="12" Margin="0,0,0,12">
+                <StackPanel.Resources>
+                    <!-- each group in a card, like the machine cards -->
+                    <Style x:Key="Section" TargetType="Border">
+                        <Setter Property="Padding" Value="16,12,16,14" />
+                        <Setter Property="CornerRadius" Value="6" />
+                        <Setter Property="BorderThickness" Value="1" />
+                        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                    </Style>
+                </StackPanel.Resources>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="This hub" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                        <ToggleSwitch x:Name="SignInSwitch" Header="Start when I sign in (hidden in the tray)" Toggled="SignIn_Toggled" />
+                        <ToggleSwitch x:Name="CardsSwitch" Header="Machine cards" Toggled="Cards_Toggled"
+                                      OnContent="Visual - bars for GPU, its memory, CPU and memory" OffContent="Simple - one line of text" />
+                        <ToggleSwitch x:Name="TempSwitch" Header="Temperatures" Toggled="Temp_Toggled"
+                                      OnContent="°F - Fahrenheit" OffContent="°C - Celsius" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="App key and data" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                        <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Text="Apps send the app key with every change they ask for (the X-Hub-Key header), so other programs can't stop things through the hub." />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Copy app key" Click="CopyKey_Click" />
+                            <Button Content="Open data folder" Click="OpenData_Click" />
+                        </StackPanel>
+                        <TextBlock x:Name="DataFolderText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Systems" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                        <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Text="This PC and the Linux machines the hub hands out. Apps reach a system with ssh and its key." />
+                        <StackPanel x:Name="SystemsList" Spacing="6" />
+                        <Button Content="Add a system" Click="AddSystem_Click" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Cable links" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                        <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Text="A cable between two machines (say Thunderbolt), with each end's address on it. The hub uses it first and falls back to the network addresses while it's down." />
+                        <StackPanel x:Name="CableLinksList" Spacing="6" />
+                        <Button Content="Add a cable link" Click="AddCableLink_Click" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid x:Name="LogPage" Grid.Row="1" Visibility="Collapsed" RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="LogFind" PlaceholderText="Find: an app, a system, a word" TextChanged="LogFind_TextChanged" />
+                <Button Grid.Column="1" Content="Open log file" Click="OpenLog_Click"
+                        ToolTipService.ToolTip="Every line, as the hub wrote it (this page folds repeats)" />
+            </Grid>
+            <ListView x:Name="LogList" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="False">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="MinHeight" Value="0" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <!-- a template (not ready-made rows): the list builds only the rows on screen -->
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="local:LogRowItem">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="3" CornerRadius="1.5" Margin="0,4,8,4" Background="{x:Bind Mark}" />
+                            <TextBlock Grid.Column="1" Text="{x:Bind Text}" Foreground="{x:Bind Fore}" TextWrapping="Wrap" Margin="0,3,0,3" />
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+
+        <ScrollViewer x:Name="ApiPage" Grid.Row="1" Visibility="Collapsed">
+            <StackPanel Spacing="8">
+                <TextBlock x:Name="SpentText" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <ProgressBar x:Name="SpentBar" Minimum="0" Maximum="1" />
+                <TextBlock x:Name="ApiProblem" TextWrapping="Wrap" Foreground="#E05050" Visibility="Collapsed" />
+                <Button x:Name="ChangeLimit" Content="Change limit" Click="ChangeLimit_Click" />
+                <TextBlock Text="Credit left" Style="{ThemeResource BodyStrongTextBlockStyle}" Margin="0,12,0,0" />
+                <TextBlock x:Name="CreditText" TextWrapping="Wrap" />
+                <Button x:Name="EnterCredit" Content="Enter credit" Click="EnterCredit_Click"
+                        ToolTipService.ToolTip="Type what the Claude console shows: the balance and when it expires" />
+                <TextBlock Text="Last calls today" Style="{ThemeResource BodyStrongTextBlockStyle}" Margin="0,12,0,0" />
+                <StackPanel x:Name="CallsList" Spacing="2" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+    </Grid>
+</Window>

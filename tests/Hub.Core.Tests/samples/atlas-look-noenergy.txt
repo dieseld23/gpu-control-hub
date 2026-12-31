@@ -1,0 +1,16 @@
+##gpu
+15.23, 47.72, 346, 20475
+##apps
+##load
+5.12 5.70 3.44 2/463 410644
+16
+##temp
+acpitz 20000
+board sensor 39050
+cpu_zone 89050
+mem_zone 58050
+skin_zone 61050
+ssd_zone 48050
+gpu_zone 47050
+wifi_zone 56000
+##energy

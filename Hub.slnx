@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Hub.App/Hub.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/Hub.Core/Hub.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Hub.Core.Tests/Hub.Core.Tests.csproj" />
+  </Folder>
+</Solution>

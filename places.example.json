@@ -1,0 +1,6 @@
+{
+  "settingsFile": "C:\\hub\\data\\api-limit.json",
+  "spendRecord": "C:\\hub\\data\\api-spend.json",
+  "keepDir": "C:\\hub\\data\\keep",
+  "node": "C:\\Program Files\\nodejs\\node.exe"
+}

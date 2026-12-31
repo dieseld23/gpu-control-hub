@@ -1,0 +1,23 @@
+bin/
+obj/
+data/
+*.user
+.vs/
+src/**/bin/
+src/**/obj/
+tests/**/bin/
+tests/**/obj/
+bin-*/
+*.log
+TestResults/
+node_modules/
+__pycache__/
+*.tmp
+# what belongs to one PC: its settings, logs and working notes, and the list of words that must not stand here
+/logs/
+/ledgers/
+/archive/
+/out/
+/places.json
+/AGENTS.local.md
+/.private-words.txt
