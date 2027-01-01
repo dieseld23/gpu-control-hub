@@ -228,7 +228,8 @@ public class WaitingLineTests
     [Fact]
     public void Restart_KeepsLine()
     {
-        var file = Path.Combine(Directory.CreateTempSubdirectory("hub-wait-").FullName, "hub-state.json");
+        using var dir = new TempDir("hub-wait-");
+        var file = Path.Combine(dir.Path, "hub-state.json");
         var d = T.Seeded();
         var h = New(d);
         h.Ask(T.Ask("Alpha", Machine.Pc));

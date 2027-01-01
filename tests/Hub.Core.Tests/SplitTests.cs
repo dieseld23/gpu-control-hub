@@ -172,7 +172,8 @@ public class SplitTests
     {
         var h = Hub();
         var id = h.Ask(Gpu("Charlie", 13, 6)).Id!;
-        var file = Path.Combine(Directory.CreateTempSubdirectory("hub-split-").FullName, "hub-state.json");
+        using var dir = new TempDir("hub-split-");
+        var file = Path.Combine(dir.Path, "hub-state.json");
         HubStore.Save(file, h.Snapshot());
         Assert.Equal(new Need(Uses.Gpu, 13, 6), HubStore.Load(file, clock, _ => { }).Grants.Single(g => g.Id == id).Need);
     }

@@ -12,6 +12,7 @@ public sealed class FixPassTests : IDisposable
     {
         foreach (var f in Directory.GetFiles(dir)) File.SetAttributes(f, FileAttributes.Normal);
         Directory.Delete(dir, true);
+        File.Delete(dir + ".tmp");   // TrySave to a folder writes this beside it
     }
 
     private static StopRecipe Pids(params int[] p) => new(p, Array.Empty<string>());

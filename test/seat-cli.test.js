@@ -198,7 +198,9 @@ const quiet = async fn => {   // the helper's own stderr lines are not wanted in
     const w = process.stderr.write; process.stderr.write = () => true;
     try { return await fn(); } finally { process.stderr.write = w; }
 };
-const marker = () => path.join(os.tmpdir(), `seat-marker-${process.pid}-${Math.random().toString(36).slice(2)}`);
+const markers = [];
+const marker = () => { const m = path.join(os.tmpdir(), `seat-marker-${process.pid}-${Math.random().toString(36).slice(2)}`); markers.push(m); return m; };
+test.after(() => { for (const m of markers) fs.rmSync(m, { force: true }); });
 const touch = m => `require("fs").writeFileSync(${JSON.stringify(m)},"ran")`;
 const cli = (extra, cmd) => ['--machine', M1, '--level', 'alpha-idle', '--by', 'cli-x', '--renew-sec', '0.3', ...extra, '--', NODE, '-e', cmd];
 

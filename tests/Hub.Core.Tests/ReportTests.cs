@@ -131,7 +131,8 @@ public class ReportTests
     {
         var h = new HubRules(clock, T.Seeded());
         var id = h.Ask(T.Ask("Echo", M.Bolt) with { Report = new Report("frame 1/120", 1800, TwoTimed) }).Id!;
-        var file = Path.Combine(Directory.CreateTempSubdirectory("hub-report-").FullName, "hub-state.json");
+        using var dir = new TempDir("hub-report-");
+        var file = Path.Combine(dir.Path, "hub-state.json");
         HubStore.Save(file, h.Snapshot());
         var g = HubStore.Load(file, clock, _ => { }).Grants.Single(x => x.Id == id);
         Assert.Equal(("frame 1/120", (DateTimeOffset?)clock.Now.AddSeconds(1800)), (g.Progress, g.DoneBy));
@@ -141,7 +142,8 @@ public class ReportTests
     [Fact]
     public void OldStateFile_LoadsWithoutReports()
     {
-        var file = Path.Combine(Directory.CreateTempSubdirectory("hub-report-").FullName, "hub-state.json");
+        using var dir = new TempDir("hub-report-");
+        var file = Path.Combine(dir.Path, "hub-state.json");
         var h = new HubRules(clock, T.Seeded());
         var id = h.Ask(T.Ask("Echo", M.Bolt)).Id!;
         HubStore.Save(file, h.Snapshot());

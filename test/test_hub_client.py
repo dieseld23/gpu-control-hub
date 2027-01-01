@@ -237,6 +237,7 @@ class HubDown(unittest.TestCase):
         # task AP1: the hub's own file, read only (the hub is its only writer); without it none and 0 (no paid call)
         import tempfile
         d = tempfile.mkdtemp(prefix='hub-settings-py-')
+        self.addCleanup(shutil.rmtree, d, True)
         f = os.path.join(d, 'hub-settings.json')
         restore = set_settings_file(f)
         try:
@@ -257,6 +258,7 @@ class HubDown(unittest.TestCase):
         # L4 item 8 (AP1 re-review N1): the three clients agree with the hub on a hand-made file
         import tempfile
         d = tempfile.mkdtemp(prefix='hub-settings-py-n1-')
+        self.addCleanup(shutil.rmtree, d, True)
         f = os.path.join(d, 'hub-settings.json')
         restore = set_settings_file(f)
         try:
@@ -859,6 +861,7 @@ class Minors(unittest.TestCase):
         # a hub that answers 404 for /api: the file is used, as when the hub is down
         import tempfile
         d = tempfile.mkdtemp(prefix='hub-settings-py-')
+        self.addCleanup(shutil.rmtree, d, True)
         f = os.path.join(d, 'hub-settings.json')
         with open(f, 'w', encoding='utf-8') as fh:
             json.dump({'apiDayMaxUsd': 3.25}, fh)

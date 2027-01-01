@@ -218,7 +218,8 @@ public class HandOverTests
     [Fact]
     public void Saved_AndLoadedAgain_ATurnStillKnowsWhatItWaitsFor()
     {
-        var file = Path.Combine(Directory.CreateTempSubdirectory("hub-handover-").FullName, "hub-state.json");
+        using var dir = new TempDir("hub-handover-");
+        var file = Path.Combine(dir.Path, "hub-state.json");
         var d = T.Seeded();
         var h = New(d);
         var delta = h.Ask(T.Ask("Delta", Machine.Pc)).Id!;

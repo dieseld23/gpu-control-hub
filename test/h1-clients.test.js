@@ -10,7 +10,9 @@ const client = require('../client.js');
 const { useStandIns, withUrls, withEnv, deadUrl } = require('./stand-ins.js');
 
 withUrls('http://127.0.0.1:1', 'http://127.0.0.1:1');
-const tmp = p => fs.mkdtempSync(path.join(os.tmpdir(), p));
+const made = [];
+const tmp = p => { const d = fs.mkdtempSync(path.join(os.tmpdir(), p)); made.push(d); return d; };
+test.after(() => { for (const d of made) fs.rmSync(d, { recursive: true, force: true }); });
 
 // ---------------------------------------------------------------- 1. _readSettingsFile
 

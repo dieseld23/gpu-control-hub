@@ -18,6 +18,7 @@ __pycache__/
 /ledgers/
 /archive/
 /out/
+/temp/
 /places.json
 /AGENTS.local.md
 /.private-words.txt
