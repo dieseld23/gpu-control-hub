@@ -1,5 +1,5 @@
 'use strict';
-// GPU control hub client for Node 18+ (no packages). See docs/API.md.
+// AI Control Hub client for Node 18+ (no packages). See docs/API.md.
 //
 //   const { ControlHub } = require('./control-hub.js');
 //   const hub = new ControlHub({ app: 'Echo' });

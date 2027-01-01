@@ -46,7 +46,7 @@ public sealed class LogView
 /// Folds a run of one app's turns on one machine into one line ("Echo: 428 turns on Atlas, 09:12-16:20 (last:
 /// ...)"), and the same line repeated into one line with a count. Anything else about that machine (a stop, a refusal,
 /// another app's turn), a gap over Gap, or a hub start ends the run. Lines about other machines don't. The file keeps
-/// every line; this is only how the page shows them.</summary>
+/// every line for HubLog.KeepDays; this is only how the page shows them.</summary>
 public static class LogFold
 {
     private static readonly string[] ProblemStarts = { "can't ", "couldn't ", "state file damaged", "no NVIDIA", "routes: ", "tick: ", "tick (", "closing: ", "edit system: ",
@@ -152,7 +152,8 @@ public static class LogFold
         return null;
     }
 
-    private static (DateTime At, string Text)? Parse(string line, DateTime now)
+    /// <summary>A log line's time and text; null for anything else. now: to tell the year.</summary>
+    internal static (DateTime At, string Text)? Parse(string line, DateTime now)
     {
         var m = Stamp.Match(line);
         if (!m.Success) return null;

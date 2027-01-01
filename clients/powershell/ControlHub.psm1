@@ -1,4 +1,4 @@
-# GPU control hub client for Windows PowerShell 5.1 and PowerShell 7. See docs/API.md.
+# AI Control Hub client for Windows PowerShell 5.1 and PowerShell 7. See docs/API.md.
 #
 #   Import-Module .\ControlHub.psm1
 #   Register-ControlHubApp -App 'Echo' -About 'makes pictures' -Machines @('pc')

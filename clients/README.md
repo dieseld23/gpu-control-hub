@@ -1,6 +1,6 @@
 # Clients
 
-Small, dependency-free clients for the GPU control hub API ([docs/API.md](../docs/API.md)). Copy the one you need into your app.
+Small, dependency-free clients for the AI Control Hub API ([docs/API.md](../docs/API.md)). Copy the one you need into your app.
 
 | Language | File | Turn helper |
 |---|---|---|

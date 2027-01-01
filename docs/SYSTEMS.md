@@ -8,7 +8,7 @@ The hub watches and controls Linux machines over ssh from this PC.
    - allows reading the CPU power counter without a password (one `sudoers.d` line, checked with `visudo`),
    - turns on `loginctl enable-linger`, so your systemd `--user` services keep running without a login.
 3. Click **Check**. The hub also adds a `Host` entry for the machine to this PC's `~/.ssh/config`
-   (marked `# added by GPU control hub`) and keeps its address current when you change it.
+   (marked `# added by AI Control Hub`) and keeps its address current when you change it.
 
 What the hub needs on the machine: ssh, systemd, `nvidia-smi`. Apps run their servers there as systemd `--user`
 units (or plain processes) and name them in `/ask` → `stop.units`, so the hub can stop them when the machine must

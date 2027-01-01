@@ -507,7 +507,7 @@ public sealed class HttpTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, r.StatusCode);
         Assert.Equal("text/markdown", r.Content.Headers.ContentType!.MediaType);
         var text = await r.Content.ReadAsStringAsync();
-        Assert.StartsWith("# Using the GPU control hub", text);
+        Assert.StartsWith("# Using the AI Control Hub", text);
         Assert.Contains("\"wait\": true", text);
         Assert.Contains("/done", text);
     }

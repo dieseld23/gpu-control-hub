@@ -34,7 +34,7 @@ public static class SshConfig
             h.Groups[1].Value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Any(n => string.Equals(n.Trim('"'), key, StringComparison.OrdinalIgnoreCase)));
         if (start < 0)
         {
-            var add = $"# added by GPU control hub {(today ?? DateOnly.FromDateTime(DateTime.Today)):yyyy-MM-dd}{nl}Host {key}{nl}    HostName {address}{nl}" +
+            var add = $"# added by AI Control Hub {(today ?? DateOnly.FromDateTime(DateTime.Today)):yyyy-MM-dd}{nl}Host {key}{nl}    HostName {address}{nl}" +
                       (hostKeyAlias is null ? "" : $"    HostKeyAlias {hostKeyAlias}{nl}") +
                       (user is null ? "" : $"    User {user}{nl}");
             return text + (text.Length > 0 && !text.EndsWith(nl) ? nl : "") + add;

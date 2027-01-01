@@ -22,7 +22,7 @@ public sealed class HubHttp
     private static readonly Lazy<string> Guide = new(() =>
     {
         using var s = typeof(HubHttp).Assembly.GetManifestResourceStream("APPS.md");
-        return s is null ? "# Using the GPU control hub\n\n(the guide is missing from this build)\n" : new StreamReader(s).ReadToEnd();
+        return s is null ? "# Using the AI Control Hub\n\n(the guide is missing from this build)\n" : new StreamReader(s).ReadToEnd();
     });
 
     /// <summary>How long POST /wait holds the request open while the id still waits.</summary>

@@ -1,5 +1,5 @@
 'use strict';
-// A fake GPU control hub for the client tests: records every call, answers from queues the test fills.
+// A fake AI Control Hub for the client tests: records every call, answers from queues the test fills.
 // require('./fake-hub.js').start({ key }) -> { url, log, next, close }; or `node fake-hub.js [key]` prints the address and
 // serves until its stdin closes (for the Python and PowerShell tests). POST /_test/next {ask|checkin|wait: answer}, GET /_test/log.
 const http = require('node:http');

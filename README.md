@@ -1,11 +1,11 @@
-# GPU control hub
+# AI Control Hub
 
 A small Windows app that decides **which of your AI apps may use which graphics card right now** — on this PC and on
 Linux machines on your network — and stops the ones that must make way.
 
-If you run several local AI tools (an image generator, a chat model, a voice server, a training job, a coding
-assistant…) they all want the same GPUs. Without a referee they crash each other with out-of-memory errors, or a
-forgotten server keeps a card busy for hours. The GPU control hub is that referee.
+If you run several local AI models (a coding assistant, a chat model, an image or video generator, or other models), they
+all want the same GPUs. Without a referee they crash each other with out-of-memory errors, or a
+forgotten server keeps a card busy for hours. The AI Control Hub is that referee.
 
 > Using an AI assistant on this code or from an app? Point it at [AGENTS.md](AGENTS.md).
 
@@ -34,10 +34,10 @@ forgotten server keeps a card busy for hours. The GPU control hub is that refere
   programs an app left running are named. This PC's card also names what keeps the processor busy (80% or more for 30 s) or
   the memory nearly full (80%): just to tell you, those programs need no turn. The **…** menu on a card edits that system (name, Linux user, addresses).
 - **Apps**: the registered apps in rank order (drag to reorder), what each does, and what it is using right now.
-- **Log**: one line per decision, repeats folded, with a find box. Colour marks: red for problems, amber for stops,
-  refusals and take-overs, green for turns, routes and starts.
+- **Log**: one line per decision, repeats folded, with a find box and a **Clear log** button. Lines go by themselves after 30
+  days. Colour marks: red for problems, amber for stops, refusals and take-overs, green for turns, routes and starts.
 - **Settings**: start at sign-in, cards as Visual (bars and gauges) or Simple (one line of text), °C or °F, the app
-  key, systems and cable links.
+  key, systems, cable links, and About (the version and a link to this page).
 - **Tray**: the X and minimize hide the window to the notification area; the icon gets an amber dot while any machine
   is in use and a red dot in PC Game mode. **Quit hub** (in the window or on the icon) ends it.
 

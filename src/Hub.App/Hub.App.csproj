@@ -20,6 +20,8 @@
     <ApplicationIcon>Assets\hub.ico</ApplicationIcon>
     <AssemblyTitle>AI Control Hub</AssemblyTitle>
     <Product>AI Control Hub</Product>
+    <!-- shown in Settings, About: raise it before a release, to the same number as the tag -->
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
   <ItemGroup>

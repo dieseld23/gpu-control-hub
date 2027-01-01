@@ -64,6 +64,13 @@ public sealed partial class MainWindow
 
     private void LogFind_TextChanged(object sender, TextChangedEventArgs e) => RefreshLog(force: true);
 
+    private async void ClearLog_Click(object sender, RoutedEventArgs e)
+    {
+        if (await Ask("Clear the log?", Wrap("This deletes every line, from the older log file too. It can't be undone."), "Clear log") != ContentDialogResult.Primary) return;
+        if (host.Log.Clear() is { } why) await Tell("Couldn't clear the log", why);
+        RefreshLog(force: true);
+    }
+
     private void OpenLog_Click(object sender, RoutedEventArgs e)
     {
         try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(host.Log.FilePath) { UseShellExecute = true }); }

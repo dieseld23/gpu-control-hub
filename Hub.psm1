@@ -1,4 +1,4 @@
-# PowerShell client for the GPU control hub after the cut-over (12-13). Two addresses:
+# PowerShell client for the AI Control Hub after the cut-over (12-13). Two addresses:
 #  - the hub, the referee (the hub app, in this folder: /ask, /checkin, /done, /reserve, /api): env CONTROL_HUB_URL, default http://127.0.0.1:8070;
 #  - an app's own-order helper, a small server of that app (its own order, the end of a waiter, its /state):
 #    env CONTROL_HUB_STATUS_URL, default http://127.0.0.1:8072. With only CONTROL_HUB_URL set, to another address (a test), the helper's
@@ -17,7 +17,7 @@ $script:AskTimeoutMs = 5000
 $script:MaxWaitSec = 60
 $script:LiveWaitExtraSec = 60   # a live take-over wait goes on this long past the hub's estimate, then the work starts anyway
 $script:DefaultLeaseSec = 180
-$script:StopWhy = 'stopped from the GPU control hub'
+$script:StopWhy = 'stopped from the AI Control Hub'
 
 $script:DetailMax = 80
 
@@ -267,7 +267,7 @@ function Request-HubClaim {
     # -WaitSec n (12-20): a busy machine puts this ask in the hub's waiting line (rank, then who asked first) and it waits there
     # up to n seconds (POST /wait answers the moment the turn starts) instead of being refused; giving up leaves the line.
     # Not for kinds with their own order (the status helper keeps their line).
-    # -Stop @{ pids = @(...); units = @('x.service') }: how the GPU control hub may end this work after a Stop (user units
+    # -Stop @{ pids = @(...); units = @('x.service') }: how the AI Control Hub may end this work after a Stop (user units
     # on the other system, or pids on this PC); none unless given (design B: stop recipes are opt-in). A re-ask by the keeper carries it.
     # A level that isn't one is refused for good, as the old hub did: a typo must never take a machine as an unranked app.
     # A cache older than 60 s: one fresh look first (a kind may have moved to another app); the hub not answering keeps the old copy.
@@ -294,7 +294,7 @@ function Request-HubClaim {
     if ($PSBoundParameters.ContainsKey('Uses')) { $ask.uses = $Uses }
     if ($PSBoundParameters.ContainsKey('VramGb')) { $ask.vramGb = $VramGb }
     if ($PSBoundParameters.ContainsKey('RamGb')) { $ask.ramGb = $RamGb }
-    # -Label: who runs it (a session or tool), shown by the GPU control hub as "App (label)" (the hub's "by"; -By here is the holder's name)
+    # -Label: who runs it (a session or tool), shown by the AI Control Hub as "App (label)" (the hub's "by"; -By here is the holder's name)
     if ($Label) { $ask.by = $Label }
     if ($Stop) { $ask.stop = [ordered]@{ pids = @(@($Stop.pids) | Where-Object { $null -ne $_ } | ForEach-Object { [int]$_ }); units = @(@($Stop.units) | Where-Object { $_ } | ForEach-Object { [string]$_ }) } }
     $askMs = if ($TimeoutMs -gt 0) { [Math]::Min([Math]::Max($TimeoutMs, 200), $script:AskTimeoutMs) } else { $script:AskTimeoutMs }
@@ -381,7 +381,7 @@ function Wait-HubStart([string]$Id, [double]$WaitSec, $Keep, [double]$Lease) {
 }
 
 <# Renews a claim (checks in with the hub and moves the keeper's lease end). -> ok, stop (null or why to stop), until, why?, lost?.
-   Hub down -> ok=false, stop=null: keep going. stop 'now' when the GPU control hub stops this work (it then stays 'now');
+   Hub down -> ok=false, stop=null: keep going. stop 'now' when the AI Control Hub stops this work (it then stays 'now');
    'at-next-save'/'now' advice from the app's own order (a higher part wants the machine) comes from the status helper.
    When the hub forgot the grant (it restarted) the keeper asks again: this waits for it (up to 6.5 s) and follows the new id. #>
 function Update-HubClaim {
@@ -582,7 +582,7 @@ function Set-HubPin {
     } catch { [pscustomobject]@{ ok = $false; reason = 'hub down' } }
 }
 
-<# Ends -App's reservation of a machine on the hub (an app ends only its own; the user ends any in the GPU control hub window).
+<# Ends -App's reservation of a machine on the hub (an app ends only its own; the user ends any in the AI Control Hub window).
    Asking again is safe: ok when that app holds no reservation of it any more. -> ok | ok=$false, reason. #>
 function Remove-HubPin {
     param([Parameter(Mandatory)][string]$Machine, [string]$App)
@@ -596,14 +596,14 @@ function Remove-HubPin {
     } catch { [pscustomobject]@{ ok = $false; reason = 'hub down' } }
 }
 
-<# A stop is the user's own: the Stop button in the GPU control hub window. -> ok=$false, reason 'Stop is in the GPU control hub window'
+<# A stop is the user's own: the Stop button in the AI Control Hub window. -> ok=$false, reason 'Stop is in the AI Control Hub window'
    (no call). #>
 function Request-HubStop {
     param([Parameter(Mandatory)][string]$Machine, [Parameter(Mandatory)][string]$Target, [Parameter(Mandatory)][string]$By)
-    [pscustomobject]@{ ok = $false; reason = 'Stop is in the GPU control hub window' }
+    [pscustomobject]@{ ok = $false; reason = 'Stop is in the AI Control Hub window' }
 }
 
-<# Nothing to end (stops live in the GPU control hub window). -> ok. #>
+<# Nothing to end (stops live in the AI Control Hub window). -> ok. #>
 function Remove-HubStop {
     param([Parameter(Mandatory)][string]$Id)
     [pscustomobject]@{ ok = $true }

@@ -293,7 +293,7 @@ public sealed class SshFilesTests : IDisposable
         // ssh -G on an unknown name answers the name itself and the Windows user - which says nothing about the Linux user:
         // it is written all the same (12-17).
         Assert.Null(await Sim().Apply("lab3", "192.0.2.30", "user"));
-        Assert.Equal("# added by GPU control hub 2026-12-13\nHost lab3\n    HostName 192.0.2.30\n    User user\n", File.ReadAllText(Cfg));
+        Assert.Equal("# added by AI Control Hub 2026-12-13\nHost lab3\n    HostName 192.0.2.30\n    User user\n", File.ReadAllText(Cfg));
     }
 
     [Fact]

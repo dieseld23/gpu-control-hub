@@ -31,8 +31,24 @@ public sealed class SignInStartTests
     }
 
     [Fact]
+    public void AShortcutWithTheOldName_IsRenamed_NeverTwo()
+    {
+        using var dir = new TempDir("hub-start-");
+        string now = Path.Combine(dir.Path, "AI Control Hub.lnk"), old = Path.Combine(dir.Path, "GPU control hub.lnk");
+        SignInStart.TakeOverOldName(now);
+        Assert.False(File.Exists(now));   // none: none is made
+        File.WriteAllText(old, "a");
+        SignInStart.TakeOverOldName(now);
+        Assert.Equal("a", File.ReadAllText(now));
+        File.WriteAllText(old, "b");
+        SignInStart.TakeOverOldName(now);
+        Assert.Equal("a", File.ReadAllText(now));
+        Assert.False(File.Exists(old));
+    }
+
+    [Fact]
     public void ShortcutPath_InTheStartupFolder()
     {
-        Assert.Equal(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "GPU control hub.lnk"), SignInStart.ShortcutPath);
+        Assert.Equal(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "AI Control Hub.lnk"), SignInStart.ShortcutPath);
     }
 }

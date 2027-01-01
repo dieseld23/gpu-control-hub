@@ -1,4 +1,4 @@
-# Using the GPU control hub - a guide for apps
+# Using the AI Control Hub - a guide for apps
 
 The hub (`http://127.0.0.1:8070` by default) decides which app may use which machine right now, so apps don't crash each
 other with out-of-memory errors, and it keeps a fair waiting line when a machine is busy. Every program that puts work

@@ -1,4 +1,4 @@
-# GPU control hub API
+# AI Control Hub API
 
 Base address: `http://127.0.0.1:8070` (the port is `hub-config.json` `port` or `--port`). JSON in, JSON out.
 

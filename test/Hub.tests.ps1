@@ -189,7 +189,7 @@ try {
     # Request-HubStop is refused with the window text (no call: a stop is the user's, in the Control hub window)
     $sw.Restart()
     $st = Request-HubStop -Machine pc -Target 'Alpha chat model' -By 'hub app'
-    Assert-Equal "$($st.ok) | $($st.reason)" 'False | Stop is in the GPU control hub window' 'Request-HubStop is refused with the window text'
+    Assert-Equal "$($st.ok) | $($st.reason)" 'False | Stop is in the AI Control Hub window' 'Request-HubStop is refused with the window text'
     Assert-Equal (Remove-HubStop -Id abc).ok $true 'Remove-HubStop: nothing to end'
     if ($sw.Elapsed.TotalMilliseconds -gt 100) { throw "stop calls connect to nothing ($($sw.Elapsed.TotalMilliseconds) ms)" }
 

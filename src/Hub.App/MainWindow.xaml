@@ -139,6 +139,17 @@
                         <Button Content="Add a cable link" Click="AddCableLink_Click" />
                     </StackPanel>
                 </Border>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="About" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Name="AboutText" IsTextSelectionEnabled="True" />
+                        <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Text="Decides which of your AI apps may use which machine right now. Free and open source (MIT license)." />
+                        <!-- Margin -12: the link's text lines up with the lines above it -->
+                        <HyperlinkButton Content="github.com/dieseld23/ai-control-hub" NavigateUri="https://github.com/dieseld23/ai-control-hub"
+                                         Margin="-12,0,0,0" ToolTipService.ToolTip="Opens the project's page in your browser: the code, the guide, new versions and a place to report problems" />
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </ScrollViewer>
 
@@ -151,10 +162,13 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBox x:Name="LogFind" PlaceholderText="Find: an app, a system, a word" TextChanged="LogFind_TextChanged" />
                 <Button Grid.Column="1" Content="Open log file" Click="OpenLog_Click"
                         ToolTipService.ToolTip="Every line, as the hub wrote it (this page folds repeats)" />
+                <Button Grid.Column="2" Content="Clear log" Click="ClearLog_Click"
+                        ToolTipService.ToolTip="Delete every line now. Lines 30 days or older go by themselves." />
             </Grid>
             <ListView x:Name="LogList" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="False">
                 <ListView.ItemContainerStyle>

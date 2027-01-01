@@ -80,9 +80,9 @@ public class SystemsTests
     public void SshConfig_NewKey_Appends()
     {
         var today = new DateOnly(2026, 12, 13);
-        Assert.Equal(Config + "# added by GPU control hub 2026-12-13\r\nHost lab3\r\n    HostName 192.0.2.30\r\n    User user\r\n",
+        Assert.Equal(Config + "# added by AI Control Hub 2026-12-13\r\nHost lab3\r\n    HostName 192.0.2.30\r\n    User user\r\n",
             SshConfig.Set(Config, "lab3", "192.0.2.30", "user", today));
-        Assert.Equal("a\n# added by GPU control hub 2026-12-13\nHost lab3\n    HostName 192.0.2.30\n", SshConfig.Set("a", "lab3", "192.0.2.30", null, today));
+        Assert.Equal("a\n# added by AI Control Hub 2026-12-13\nHost lab3\n    HostName 192.0.2.30\n", SshConfig.Set("a", "lab3", "192.0.2.30", null, today));
     }
 
     [Fact]

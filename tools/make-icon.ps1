@@ -1,4 +1,4 @@
-# Draws the GPU control hub icon (blue rounded square, white hub node linked to three machine nodes) and writes
+# Draws the AI Control Hub icon (blue rounded square, white hub node linked to three machine nodes) and writes
 # src\Hub.App\Assets\hub.ico (16-256 px, PNG entries) + a 256 px preview PNG, and the tray's state icons hub-inuse.ico
 # (amber dot) and hub-game.ico (red dot; the card dots' colours). Windows' own System.Drawing, no downloads.
 param([string]$Out = (Join-Path $PSScriptRoot '..\src\Hub.App\Assets'))

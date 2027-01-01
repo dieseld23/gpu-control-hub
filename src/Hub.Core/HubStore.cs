@@ -83,18 +83,59 @@ public static class HubStore
     }
 }
 
-/// <summary>One line per decision: "MM-dd HH:mm:ss  text". Past maxBytes the file moves to NAME.old.log at the next line
-/// (nothing else trims it, and a busy hub writes many lines a day). Tail: its last lines, for the window's Log page.</summary>
+/// <summary>One line per decision: "MM-dd HH:mm:ss  text". Lines KeepDays old or older go at the first line of each day.
+/// Past maxBytes the file moves to NAME.old.log at the next line (a busy hub writes many lines a day). Tail: its last
+/// lines, for the window's Log page.</summary>
 public sealed class HubLog
 {
     private readonly string path;
     private readonly IClock clock;
     private readonly long maxBytes;
     private readonly object gate = new();
+    private DateTime trimmedOn;
+
+    public const int KeepDays = 30;
 
     public HubLog(string path, IClock clock, long maxBytes = 10_000_000) { this.path = path; this.clock = clock; this.maxBytes = maxBytes; }
 
     public string FilePath => path;
+    private string OldPath => Path.Combine(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path) + ".old" + Path.GetExtension(path));
+
+    /// <summary>Empties the log. -> null, or why it couldn't (the lines are still there).</summary>
+    public string? Clear()
+    {
+        lock (gate)
+        {
+            try { File.Delete(path); File.Delete(OldPath); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return e.Message; }
+        }
+        Line("you cleared the log");
+        return null;
+    }
+
+    /// <summary>Drops a file's lines from KeepDays ago or longer (they are in order, so all before the first newer one); a
+    /// file with nothing newer goes. A file that can't be changed now is tried again the next day.</summary>
+    private static void DropOld(string file, DateTime now)
+    {
+        try
+        {
+            if (!File.Exists(file)) return;
+            var lines = File.ReadAllLines(file);
+            var old = false;
+            var keep = 0;
+            for (; keep < lines.Length; keep++)
+            {
+                if (LogFold.Parse(lines[keep], now) is not var (at, _)) continue;   // the rest of the line before it
+                if (at > now.AddDays(-KeepDays)) break;
+                old = true;
+            }
+            if (!old) return;
+            if (keep == lines.Length) { File.Delete(file); return; }
+            File.WriteAllLines(file + ".tmp", lines[keep..]);
+            File.Move(file + ".tmp", file, overwrite: true);
+        }
+        catch (Exception) { /* never worth stopping the hub */ }
+    }
 
     public void Line(string text)
     {
@@ -103,9 +144,15 @@ public sealed class HubLog
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                if (File.Exists(path) && new FileInfo(path).Length >= maxBytes)
-                    File.Move(path, Path.Combine(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path) + ".old" + Path.GetExtension(path)), overwrite: true);
-                File.AppendAllText(path, $"{clock.Now.ToLocalTime():MM-dd HH:mm:ss}  {text}{Environment.NewLine}");
+                var now = clock.Now.ToLocalTime().DateTime;
+                if (now.Date != trimmedOn)
+                {
+                    trimmedOn = now.Date;
+                    DropOld(path, now);
+                    DropOld(OldPath, now);
+                }
+                if (File.Exists(path) && new FileInfo(path).Length >= maxBytes) File.Move(path, OldPath, overwrite: true);
+                File.AppendAllText(path, $"{now:MM-dd HH:mm:ss}  {text}{Environment.NewLine}");
             }
             catch (Exception) { /* a log line is never worth stopping the hub */ }
         }

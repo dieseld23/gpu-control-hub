@@ -91,4 +91,50 @@ public sealed class LogFileTests : IDisposable
         Assert.True(File.Exists(Path.Combine(dir, "hub.old.log")));
         Assert.Equal(new[] { "12-14 16:00:00  newest" }, File.ReadAllLines(File_));
     }
+
+    private string OldFile => Path.Combine(dir, "hub.old.log");
+
+    [Fact]
+    public void Lines30DaysOrOlder_Go_AtTheFirstLineOfADay()
+    {
+        clock.Now = new DateTimeOffset(new DateTime(2027, 1, 20, 9, 0, 0, DateTimeKind.Local));   // the log's dates have no year
+        File.WriteAllLines(OldFile, new[] { "11-02 08:00:00  long ago" });
+        File.WriteAllLines(File_, new[] { "12-20 10:00:00  a month and a day", "  more of that line", "12-21 09:00:00  30 days", "12-21 09:00:01  a second less", "  more of this line", "01-19 08:00:00  yesterday" });
+        new HubLog(File_, clock).Line("today");
+        Assert.Equal(new[] { "12-21 09:00:01  a second less", "  more of this line", "01-19 08:00:00  yesterday", "01-20 09:00:00  today" }, File.ReadAllLines(File_));
+        Assert.False(File.Exists(OldFile));   // nothing in it was newer
+    }
+
+    [Fact]
+    public void ARunningHub_DropsOldLines_EveryNewDay()
+    {
+        var log = new HubLog(File_, clock);
+        log.Line("first");
+        clock.Advance(TimeSpan.FromDays(29));
+        log.Line("second");
+        Assert.Equal(2, log.Tail().Count);
+        clock.Advance(TimeSpan.FromDays(1));
+        log.Line("third");
+        Assert.Equal(new[] { "01-12 16:00:00  second", "01-13 16:00:00  third" }, log.Tail());
+    }
+
+    [Fact]
+    public void Clear_EmptiesBothFiles_AndSaysSo()
+    {
+        File.WriteAllLines(OldFile, new[] { "12-13 08:00:00  older" });
+        var log = new HubLog(File_, clock);
+        log.Line("one");
+        Assert.Null(log.Clear());
+        Assert.Equal(new[] { "12-14 16:00:00  you cleared the log" }, log.Tail());
+        Assert.False(File.Exists(OldFile));
+    }
+
+    [Fact]
+    public void Clear_AFileInUse_SaysWhy_AndKeepsTheLines()
+    {
+        var log = new HubLog(File_, clock);
+        log.Line("one");
+        using (new FileStream(File_, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) Assert.NotNull(log.Clear());
+        Assert.Equal("12-14 16:00:00  one", log.Tail()[0]);
+    }
 }

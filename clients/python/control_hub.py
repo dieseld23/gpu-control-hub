@@ -1,4 +1,4 @@
-"""GPU control hub client for Python 3.8+ (standard library only). See docs/API.md.
+"""AI Control Hub client for Python 3.8+ (standard library only). See docs/API.md.
 
     import control_hub
     hub = control_hub.ControlHub('Echo')

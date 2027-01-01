@@ -1,6 +1,6 @@
 # Security
 
-The GPU control hub can stop programs on this PC and systemd user services on your Linux machines. It is built to be
+The AI Control Hub can stop programs on this PC and systemd user services on your Linux machines. It is built to be
 reachable only by programs you run:
 
 - It listens on 127.0.0.1 only.

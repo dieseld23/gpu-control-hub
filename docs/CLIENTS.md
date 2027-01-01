@@ -252,7 +252,7 @@ Standard library only. The keeper is a thread, so blocking work is fine.
 - `Set-HubPin -Machine -App -By [-Minutes 480]` reserves a system for an app at the hub, and
   `Remove-HubPin -Machine -App` ends that reservation. Reservations are the owner's control: use these only when
   the owner asks. `Request-HubStop` and `Remove-HubStop` make no call: the first answers
-  `Stop is in the GPU control hub window`.
+  `Stop is in the AI Control Hub window`.
 - **The quick calls** (`Get-HubAddress`, `Get-HubSetting`, `Get-HubSpend`, and `Get-HubHelperStateQuick` at
   an own-order helper) are for a window's timer tick. They probe the port first (300 ms). For
   10 s after an address failed to answer they say "down" at once, so a tick never stalls. `Get-HubSetting` then

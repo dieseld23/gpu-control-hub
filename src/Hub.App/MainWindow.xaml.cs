@@ -36,12 +36,14 @@ public sealed partial class MainWindow : Window
         // The API budget page shows when the data folder's hub-config.json says apiPage: true (off for a new install).
         ApiTab.Visibility = host.Config.ApiPage ? Visibility.Visible : Visibility.Collapsed;
         settingUp = true;
+        if (host.Config.Port == HubConfig.DefaultPort) SignInStart.TakeOverOldName();   // not for a test copy on another port
         SignInSwitch.IsOn = File.Exists(SignInStart.ShortcutPath);
         prefs = WindowPrefs.Load(PrefsFile);
         CardsSwitch.IsOn = CardsVisual;
         TempSwitch.IsOn = prefs.Temp == TempUnit.F;
         settingUp = false;
         DataFolderText.Text = $"Data folder: {host.Config.DataDir}" + (host.Config.RequireAppKey ? "" : " (the app key is not required yet: hub-config.json requireAppKey is false)");
+        AboutText.Text = $"AI Control Hub, version {typeof(MainWindow).Assembly.GetName().Version!.ToString(3)}";
         AppWindow.SetIcon(IconPath);
 
         if (prefs.Place is { } place && WindowFit.OnAScreen(place, Screens()))
